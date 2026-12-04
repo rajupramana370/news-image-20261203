@@ -146,16 +146,16 @@ d.text((lx, my + 26), "NATO SPLIT", font=font(SERIF, 38), fill=INK)
 px0, py0, px1, py1 = lx, my + 70, lx + col_w, my + 158
 d.rectangle([px0, py0, px1, py1], fill=(233, 224, 200), outline=INK, width=2)
 # blue disc with a ring of stars, cracked down the middle
-ccx, ccy, cr = px0 + col_w // 2, py0 + 40, 34
+ccx, ccy, cr = px0 + col_w // 2, py0 + 40, 40
 d.ellipse([ccx - cr, ccy - cr, ccx + cr, ccy + cr], fill=BLUE, outline=INK, width=2)
 for k in range(12):
     a = math.radians(k * 30)
-    sx = ccx + int((cr - 10) * math.cos(a))
-    sy = ccy + int((cr - 10) * math.sin(a))
-    d.ellipse([sx - 3, sy - 3, sx + 3, sy + 3], fill=(255, 255, 255))
+    sx = ccx + int((cr - 12) * math.cos(a))
+    sy = ccy + int((cr - 12) * math.sin(a))
+    d.ellipse([sx - 4, sy - 4, sx + 4, sy + 4], fill=(255, 255, 255))
 # jagged red crack
-crack = [(ccx - 4, py0 + 4), (ccx + 8, py0 + 22), (ccx - 8, py0 + 40),
-         (ccx + 8, py0 + 58), (ccx - 4, py0 + 76)]
+crack = [(ccx - 4, py0 + 2), (ccx + 8, py0 + 22), (ccx - 8, py0 + 40),
+         (ccx + 8, py0 + 58), (ccx - 4, py0 + 78)]
 d.line(crack, fill=RED, width=5, joint="curve")
 # diverging arrows below the disc
 d.line([(ccx - 60, py1 - 8), (ccx - 130, py1 - 8)], fill=BLUE, width=4)
@@ -193,13 +193,13 @@ d.rectangle([qx0 + 158, qy1 - 70, qx0 + 208, qy1 - 48], fill=TEAL,
 d.rectangle([qx0 + 296, qy1 - 76, qx0 + 330, qy1 - 48], fill=(240, 240, 235),
             outline=INK, width=2)
 # fire burst above the bridge, kept inside the panel
-fx, fy = qx0 + 313, qy1 - 78
+fx, fy = qx0 + 313, qy1 - 72
 for ang in range(0, 360, 45):
     a = math.radians(ang)
     d.line([(fx, fy),
             (fx + int(14 * math.cos(a)), fy + int(14 * math.sin(a)))],
-           fill=(226, 96, 26), width=5)
-d.ellipse([fx - 6, fy - 6, fx + 6, fy + 6], fill=(226, 96, 26), outline=INK, width=2)
+           fill=(226, 96, 26), width=6)
+d.ellipse([fx - 7, fy - 7, fx + 7, fy + 7], fill=(226, 96, 26), outline=INK, width=2)
 # spiked sea mine
 mx, myy, mr = qx0 + 400, qy1 - 36, 13
 for ang in range(0, 360, 30):
